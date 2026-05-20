@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - จัดการข้อมูลโรคพืช</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 Admin Dashboard</h1>
+            <p>จัดการข้อมูลโรคพืช (CRUD Operations)</p>
+            <button id="logoutBtn" class="btn-logout">ออกจากระบบ</button>
+        </header>
+
+        <!-- Add/Edit Form -->
+        <div class="form-section">
+            <h2 id="formTitle">เพิ่มโรคพืชใหม่</h2>
+            <form id="diseaseForm">
+                <input type="hidden" id="diseaseId">
+                
+                <div class="form-group">
+                    <label for="diseaseName">ชื่อโรค *</label>
+                    <input type="text" id="diseaseName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="diseaseDescription">คำอธิบาย *</label>
+                    <textarea id="diseaseDescription" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="diseaseSymptoms">อาการ</label>
+                    <textarea id="diseaseSymptoms" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="diseaseTreatment">วิธีการรักษา</label>
+                    <textarea id="diseaseTreatment" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="diseaseImage">รูปภาพ URL</label>
+                    <input type="url" id="diseaseImage" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label for="diseaseSeverity">ระดับความรุนแรง</label>
+                    <select id="diseaseSeverity">
+                        <option value="low">ต่ำ (Low)</option>
+                        <option value="medium" selected>ปานกลาง (Medium)</option>
+                        <option value="high">สูง (High)</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <span id="submitBtnText">บันทึก</span>
+                    </button>
+                    <button type="button" id="cancelBtn" class="btn-secondary">ยกเลิก</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search/Filter Section -->
+        <div class="search-section">
+            <h2>ค้นหาและกรอง</h2>
+            <div class="search-controls">
+                <input type="text" id="searchInput" placeholder="ค้นหาชื่อโรค...">
+                <select id="severityFilter">
+                    <option value="">ทุกระดับ</option>
+                    <option value="low">ต่ำ</option>
+                    <option value="medium">ปานกลาง</option>
+                    <option value="high">สูง</option>
+                </select>
+                <button id="searchBtn" class="btn-primary">ค้นหา</button>
+                <button id="resetBtn" class="btn-secondary">รีเซ็ต</button>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-section">
+            <h2>รายการโรคพืชทั้งหมด</h2>
+            <div class="table-info">
+                <span id="totalRecords">ทั้งหมด: 0 รายการ</span>
+            </div>
+            <div class="table-responsive">
+                <table id="diseaseTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ชื่อโรค</th>
+                            <th>คำอธิบาย</th>
+                            <th>อาการ</th>
+                            <th>ระดับความรุนแรง</th>
+                            <th>รูปภาพ</th>
+                            <th>การจัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diseaseTableBody">
+                        <tr>
+                            <td colspan="7" class="loading">กำลังโหลดข้อมูล...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-section">
+            <h2>สถิติ</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">โรคทั้งหมด</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statLow">0</div>
+                    <div class="stat-label">ระดับต่ำ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statMedium">0</div>
+                    <div class="stat-label">ระดับปานกลาง</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statHigh">0</div>
+                    <div class="stat-label">ระดับสูง</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>ยืนยันการลบ</h3>
+            <p>คุณแน่ใจหรือไม่ที่จะลบโรค "<span id="deleteDiseaseName"></span>"?</p>
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn" class="btn-danger">ลบ</button>
+                <button id="cancelDeleteBtn" class="btn-secondary">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
